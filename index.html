@@ -54,7 +54,7 @@
         
           let position=y*5+x;
         
-          if(buildings.includes(position)) return;
+          if(buildings.some(building => building.position === position)) return;
           let cost = selected === "house" ? 20 : 50;
                   
           if(money < cost) return;
