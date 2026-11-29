@@ -28,9 +28,10 @@
     <p>
     <button onclick="selected='house'">House (20)</button>
     <button onclick="selected='shop'">Shop (50)</button>
-    <button id="collect">Collect Income</button>
+    <button id="collect">End Day & Collect Income</button>
     </p>
     <p id="stats">Houses: 0 | Shops: 0</p>
+    <p id="day">Day: 1</p>
     <canvas id="city" width="250" height="250"></canvas>
     <script>
         let money = 500;
@@ -73,23 +74,51 @@
 
           stats.textContent = "Houses: " + houses + " | Shops: " + shops;
                   
-          ctx.fillStyle = selected === "house" ? "#4caf50" : "#2196f3";
-          ctx.fillRect(x*50+5,y*50+5,40,40);
-        };
+          if(selected === "house"){
+          ctx.fillStyle="#b56b43";
+          ctx.fillRect(x*50+12,y*50+20,26,23);
+                
+          ctx.fillStyle="#d94b3d";
+          ctx.beginPath();
+          ctx.moveTo(x*50+8,y*50+21);
+          ctx.lineTo(x*50+25,y*50+7);
+          ctx.lineTo(x*50+42,y*50+21);
+          ctx.fill();
+                
+          ctx.fillStyle="#573b2c";
+          ctx.fillRect(x*50+22,y*50+30,7,13);
+        }else{
+          ctx.fillStyle="#3979bd";
+          ctx.fillRect(x*50+10,y*50+12,30,31);
         
+          ctx.fillStyle="#b8d9ef";
+          ctx.fillRect(x*50+15,y*50+18,7,7);
+          ctx.fillRect(x*50+28,y*50+18,7,7);
+          ctx.fillRect(x*50+15,y*50+30,7,7);
+          ctx.fillRect(x*50+28,y*50+30,7,7);
+        }
+        };
+
         let collect = document.getElementById("collect");
 
         collect.onclick = function(){
-        let income = 0;
-
-        for(let building of buildings){
-        income += building.type === "house" ? 2 : 5;
-        }
-
-        money += income;
-        display.textContent = "Coins: " + money;
+          let income = 0;
+                
+          for(let b of buildings){
+            income += b.type === "house" ? 2 : 5;
+          }
+      
+          money += income;
+          day++;
+      
+          display.textContent = "Coins: " + money;
+          dayDisplay.textContent = "Day: " + day;
         };
+
         let stats = document.getElementById("stats");
+
+        let day = 1;
+        let dayDisplay = document.getElementById("day");
     </script>
 </body>
 </html>
