@@ -24,19 +24,13 @@
 <body>
     <h1>Micro Street Tycoon</h1>
     <p id="money">Coins: 500</p>
-    <button id="build">Build House (20)</button>
+    <p>Click an empty tile to build a house (20 coins)</p>
     <canvas id="city" width="250" height="250"></canvas>
     <script>
         let money = 500;
 
         let display = document.getElementById("money");
-        let button = document.getElementById("build");
-        button.onclick = function(){
-            if(money >= 20){
-                money = money-20;
-                display.textContent = "Coins: " + money;
-            }
-        };
+
         let canvas=document.getElementById("city");
         let ctx=canvas.getContext("2d");
             
@@ -46,6 +40,25 @@
             ctx.strokeRect(x,y,50,50);
           }
         }
+        let buildings=[];
+
+        canvas.onclick=function(event){
+          let x=Math.floor(event.offsetX/50);
+          let y=Math.floor(event.offsetY/50);
+        
+          let position=y*5+x;
+        
+          if(buildings.includes(position)) return;
+          if(money<20) return;
+        
+          money-=20;
+          display.textContent="Coins: "+money;
+        
+          buildings.push(position);
+        
+          ctx.fillStyle="#4caf50";
+          ctx.fillRect(x*50+5,y*50+5,40,40);
+        };
     </script>
 </body>
 </html>
