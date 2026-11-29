@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Micro Street Tycoon</title>
+    <style>
+        body{
+            background: #000000;
+            color: white;
+            font-family: Arial;
+            text-align: center;
+        }
+        button{
+            padding: 10px;
+            background: #4caf50;
+            color: white;
+            border: 0;
+        }
+        canvas{
+            background: #2f2c2c;
+            margin: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Micro Street Tycoon</h1>
+    <p id="money">Coins: 500</p>
+    <button id="build">Build House (20)</button>
+    <canvas width="250" height="250"></canvas>
+    <script>
+        let money = 500;
+
+        let display = document.getElementById("money");
+        let button = document.getElementById("build");
+        button.onclick = function(){
+            if(money >= 20){
+                money = money-20;
+                display.textContent = "Coins: " + money;
+            }
+        };
+    </script>
+</body>
+</html>
