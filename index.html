@@ -30,6 +30,7 @@
     <button onclick="selected='shop'">Shop (50)</button>
     <button id="collect">Collect Income</button>
     </p>
+    <p id="stats">Houses: 0 | Shops: 0</p>
     <canvas id="city" width="250" height="250"></canvas>
     <script>
         let money = 500;
@@ -66,10 +67,16 @@
           position: position,
           type: selected
           });
+
+          let houses = buildings.filter(b => b.type === "house").length;
+          let shops = buildings.filter(b => b.type === "shop").length;
+
+          stats.textContent = "Houses: " + houses + " | Shops: " + shops;
                   
           ctx.fillStyle = selected === "house" ? "#4caf50" : "#2196f3";
           ctx.fillRect(x*50+5,y*50+5,40,40);
         };
+        
         let collect = document.getElementById("collect");
 
         collect.onclick = function(){
@@ -81,7 +88,8 @@
 
         money += income;
         display.textContent = "Coins: " + money;
-};
+        };
+        let stats = document.getElementById("stats");
     </script>
 </body>
 </html>
